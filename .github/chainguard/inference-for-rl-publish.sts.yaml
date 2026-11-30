@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/octo-sts/app/refs/heads/main/pkg/octosts/octosts.TrustPolicy.json
+#
+# basetenlabs/inference-for-rl's publish credential for this repository, replacing a stored
+# personal access token. Its main-branch publish jobs sync the guide and retire recipes
+# (rl-rollouts.yml), publish an accepted recipe (bis-e2e.yml), and create the SGLang releases
+# and name them in the README (sglang-release-publish.yml). Each job runs in the
+# managed-rollouts environment, so the token's subject names the environment, not the ref.
+issuer: https://token.actions.githubusercontent.com
+subject: repo:basetenlabs/inference-for-rl:environment:managed-rollouts
+claim_pattern:
+  ref: refs/heads/main
+  workflow_ref: basetenlabs/inference-for-rl/\.github/workflows/(rl-rollouts|bis-e2e|sglang-release-publish)\.yml@refs/heads/main
+
+permissions:
+  contents: write # push to main; create and edit releases
