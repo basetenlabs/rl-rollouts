@@ -4,12 +4,14 @@
 # personal access token. Its main-branch publish jobs sync the guide and retire recipes
 # (rl-rollouts.yml), publish an accepted recipe (bis-e2e.yml), and create the SGLang releases
 # and name them in the README (sglang-release-publish.yml). Each job runs in the
-# managed-rollouts environment, so the token's subject names the environment, not the ref.
+# managed-rollouts environment, so the token's subject names the environment, not the ref;
+# basetenlabs issues ID-qualified subjects (owner@id/repo@id). bis-e2e.yml is a reusable
+# workflow, so job_workflow_ref (not workflow_ref, the caller) names the publishing workflow.
 issuer: https://token.actions.githubusercontent.com
-subject: repo:basetenlabs/inference-for-rl:environment:managed-rollouts
+subject: repo:basetenlabs@54861414/inference-for-rl@1370853243:environment:managed-rollouts
 claim_pattern:
   ref: refs/heads/main
-  workflow_ref: basetenlabs/inference-for-rl/\.github/workflows/(rl-rollouts|bis-e2e|sglang-release-publish)\.yml@refs/heads/main
+  job_workflow_ref: basetenlabs/inference-for-rl/\.github/workflows/(rl-rollouts|bis-e2e|sglang-release-publish)\.yml@refs/heads/main
 
 permissions:
   contents: write # push to main; create and edit releases
