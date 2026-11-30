@@ -14,7 +14,7 @@ resources:
   memory: 1700Gi
 bis_llm:
   config:
-    gpuTRTImage: baseten/dynamo-cache-aware-routing@sha256:c6bb7f6c1a8dc2f1dd79b0ef2fd644ef19d69594044b23cde755619997faba8f
+    gpuTRTImage: baseten/dynamo-cache-aware-routing@sha256:62a4daacc9df926d6952766236d1532e71f7cb0953a5315aa96f25dca77c990b
     model_name: deepseek-v3.2
     checkpoint_name: deepseek-ai/DeepSeek-V3.2
     tokenizer_limit_length: 131072

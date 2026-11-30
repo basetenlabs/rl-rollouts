@@ -47,21 +47,23 @@ For a delta, name its exact parent and the anchor the chain started from:
 Once a snapshot is completely uploaded, request it (`Authorization: Bearer <your API key>`):
 
 ```text
-POST https://model-MODEL_ID.api.baseten.co/deployment/DEPLOYMENT_ID/sync/hot_load/v1/models/hot_load
+POST https://api.baseten.co/v1/models/MODEL_ID/deployments/DEPLOYMENT_ID/hot_load
 {"identity": "step000002", "incremental_snapshot_metadata": {"compression_format": "arc_v2", "checksum_format": "alder32"}}
 ```
 
 Omit `incremental_snapshot_metadata` for an anchor. With `rl.cannery: true`, every request also sends `source`
-(`{"type":"cannery","ref":"bdn:<namespace>/<volume>:<tag>","token":"<pull token>","api":"https://bdn.baseten.co"}`)
-and its `identity` is one Snapshot name (without `token`/`api`, the deployment's `CANNERY_AUTH_TOKEN_FILE`/`CANNERY_API`); without `rl.cannery`, `source` is invalid. Other keys are ignored. `200 {}`: replicas will load it
-(the newest request wins; resending the current target changes nothing). `400`: the request or snapshot is
-invalid, and nothing changed. `503`: not accepted (no replica could check it, or it could not be saved); retry.
-Replicas that missed a request, restart or are added load the newest one saved in their cluster. `GET` the same URL returns `replicas` and `excluded_replicas`.
-Each replica has `replica_id` (its name in Baseten's logs), `readiness` (false while it swaps), `current_snapshot_identity` and a `loading_state` with
-`target_snapshot_identity` and a `stage`: `loading`, `done`, or `error` with a `reason` (errors list first).
-Poll until every replica is `done` (check `stage`, not just `readiness`); there is no deadline. After an `error`, resend once the cause is fixed, or
-request an anchor. With `rl.cannery: true`, a failed pull (an expired token included) is an `error` whose `reason` starts with
-`needs hot-load:`: send the request again with a fresh token. Replicas with no target yet are in `excluded_replicas`, each with a `reason`.
+(`{"type":"cannery","ref":"bdn:<namespace>/<volume>:<tag>"}`) and its `identity` is one Snapshot name; replicas pull with the
+deployment's own Cannery credentials, so `source.token` and `source.api` are rejected. Without `rl.cannery`, `source` is invalid.
+Other keys are passed through. `200 {"revision": N}`: the request is stored and every replica will load it (the newest request
+wins; `revision` grows with every request). `400`: the body is invalid, and nothing changed. The snapshot itself is checked by each
+replica, which reports a bad one in its status. Replicas that missed a request, restart or are added load the newest one.
+`GET` the same URL returns the deployment's `revision` and `replicas`, across every cluster the deployment runs in. Each replica
+has `replica_id`, `replica_status` (`pending`, `ready`, `not_ready`, `terminating`, `failed` or `unknown`) and a `loading_state`
+(null until it reports one) with `current_snapshot_identity`, `target_snapshot_identity`, `revision`, `reason` and a
+`hotload_stage`: `loading`, `done`, `rejected` (it kept serving its old snapshot) or `error`. A replica behind the
+deployment's `revision` reports `loading`. Poll until every replica is `ready` and `done` at the deployment's `revision`; there
+is no deadline. After `rejected` or `error`, read `reason` (a failed Cannery pull starts with `needs hot-load:`) and resend once the
+cause is fixed, or request an anchor.
 Without `rl.cannery`, `STARTUP_SNAPSHOT` holds a request body, e.g. `{"identity": "step000001"}` (`publish_checkpoint.py startup` writes it). Replicas no request has reached load it, rechecking every 10 s until it names a loadable snapshot.
 A replica whose first load fails for any other reason than `needs hot-load:` (the weight spec refuses the
 checkpoint's tensors, a download fails, no disk) logs the reason and exits, so the deployment fails visibly

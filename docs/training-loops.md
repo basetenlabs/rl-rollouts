@@ -12,7 +12,7 @@ This setup is written against [Miles](https://github.com/radixark/miles) as of c
    import json, os, subprocess, requests
    import torch.distributed as dist
    RUN, ANCHOR, PREFIX = "s3://your-bucket/run", "run-anchor", "run-a"
-   HOT_LOAD = "https://model-MODEL_ID.api.baseten.co/deployment/DEPLOYMENT_ID/sync/hot_load/v1/models/hot_load"
+   HOT_LOAD = "https://api.baseten.co/v1/models/MODEL_ID/deployments/DEPLOYMENT_ID/hot_load"
    FORMATS = {"compression_format": "arc_v2", "checksum_format": "alder32"}
    previous = ANCHOR                                # last published identity
 
