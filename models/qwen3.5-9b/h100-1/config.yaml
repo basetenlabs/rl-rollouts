@@ -11,7 +11,7 @@ resources:
   memory: 220Gi
 bis_llm:
   config:
-    gpuTRTImage: baseten/dynamo-cache-aware-routing@sha256:62a4daacc9df926d6952766236d1532e71f7cb0953a5315aa96f25dca77c990b
+    gpuTRTImage: baseten/dynamo-cache-aware-routing@sha256:c8a336b0aaa98cfc278ad7a1ef271a66bfd684545c15da294623d307ba3cba70
     model_name: qwen3.5-9b
     checkpoint_name: Qwen/Qwen3.5-9B
     tokenizer_limit_length: 262144
