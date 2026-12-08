@@ -14,7 +14,7 @@ resources:
   memory: 220Gi
 bis_llm:
   config:
-    gpuTRTImage: baseten/dynamo-cache-aware-routing@sha256:c8a336b0aaa98cfc278ad7a1ef271a66bfd684545c15da294623d307ba3cba70
+    gpuTRTImage: baseten/dynamo-cache-aware-routing@sha256:847bba0d13a3a5e7575302a0ef20b86cf7c72817e3739fc828ee0c102cf28ece
     model_name: joey-1
     checkpoint_name: baselabs/joey-1
     tokenizer_limit_length: 32768

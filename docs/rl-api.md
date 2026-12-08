@@ -15,7 +15,7 @@ on `/v1/completions` it is an integer (`1` returns `token_logprobs`), and `true`
 | Request field | Meaning |
 |---|---|
 | `nvext.extra_fields` | Any of `prompt_token_ids`, `completion_token_ids`, `prompt_logprobs`, `output_top_logprobs`, `routed_experts`, `engine_data`. Others (e.g. `worker_id`, `timing`) return HTTP 400. |
-| `prompt_logprobs` | Top-level count that computes prompt scores; also list `prompt_logprobs` in `extra_fields` to return them. Text only. |
+| `prompt_logprobs` | Top-level count that computes prompt scores; also list `prompt_logprobs` in `extra_fields` to return them. On image prompts, see [images](#images). |
 | `baseten.rl.routed_experts_start_len` | First prompt position whose routes you want (default 0). |
 | `baseten.rl.logprob_start_len` | First prompt position scored by `prompt_logprobs` (default 0). |
 | `baseten.rl.kv_cache_tag` | 1–256 character rollout ID; see [multi-turn rollouts](#multi-turn-rollouts). |
@@ -106,7 +106,8 @@ template's tokens. A placeholder count that differs from the image count, a text
 `images` on chat returns HTTP 400. The engine expands each placeholder into image feature tokens:
 `prompt_token_ids` echo your IDs, while `usage`, `cached_tokens`, `routed_experts_start` and route
 rows count the expanded sequence, so expand each image span before aligning rows to tokens.
-Image requests reject `prompt_logprobs`.
+Prompt scores (`prompt_logprobs`, or `echo` with `logprobs`) also count the expanded sequence: each image's feature
+positions are unscored (`null`) and every text position is scored.
 
 ## Sampling support
 
