@@ -13,7 +13,7 @@ resources:
   memory: 890Gi
 bis_llm:
   config:
-    gpuTRTImage: baseten/dynamo-cache-aware-routing@sha256:62a4daacc9df926d6952766236d1532e71f7cb0953a5315aa96f25dca77c990b
+    gpuTRTImage: baseten/dynamo-cache-aware-routing@sha256:847bba0d13a3a5e7575302a0ef20b86cf7c72817e3739fc828ee0c102cf28ece
     model_name: kimi-k3
     checkpoint_name: moonshotai/Kimi-K3
     b10_routing_config:

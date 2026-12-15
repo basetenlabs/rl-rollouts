@@ -4,10 +4,10 @@
     "models/deepseek-v4.1-flash-mxfp4/b200-8": "d988167b248a439af4433a786cab4c537408eefe",
     "models/glm-5.2/b300-8": "d988167b248a439af4433a786cab4c537408eefe",
     "models/glm-5.3-flash/b200-8": "d988167b248a439af4433a786cab4c537408eefe",
-    "models/kimi-k3/gb300-8": "7247b680f2f7da58ba2ccb208510c51c6810060d",
+    "models/kimi-k3/gb300-8": "793a5d270e2541f4becdefb3428fe407acb88540",
     "models/qwen3.5-9b/h100-1": "d988167b248a439af4433a786cab4c537408eefe",
     "models/qwen3.8-27b/h200-1": "d988167b248a439af4433a786cab4c537408eefe"
   },
   "retired": {},
-  "shared": "58145d21d21594041a250d2444e0d5a775c3206f"
+  "shared": "793a5d270e2541f4becdefb3428fe407acb88540"
 }
