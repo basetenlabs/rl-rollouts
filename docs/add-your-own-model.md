@@ -68,7 +68,7 @@ export ──► class + patch ──► spec ──► CPU check ──► kit 
    (`COPYFILE_DISABLE=1` and `.DS_Store` keep macOS files out of the package hash.) Each node downloads
    the archive at startup with the checkpoint credentials.
 7. **Deploy** as in [Deploy a recipe](deploy.md), starting from an example's `config.yaml` and changing exactly
-   `BUCKET`, `rl.external_package_source` and `rl.external_package`.
+   that guide's storage fields for your bucket, `rl.external_package_source` and `rl.external_package`.
 8. **Verify your model's own semantics.** The kit proves weight sync, not your forward pass: compare the
    deployment's log-probs with your own reference runtime before you train on it.
 9. **To ask for support, run and send.** Run the kit without `--dev` on a workstation of your recipe's GPUs
@@ -128,6 +128,7 @@ log, which has the full stack ([Reading report.json](conformance-kit.md#reading-
 | `External package '…' has model classes without a weight spec` | Every `EntryClass` in `models/` needs a spec for its architecture, or to be named as that spec's `draft(...)` architecture. |
 | `External package '…' claims our architectures` | Give your checkpoint and spec your own architecture name. |
 | `Secret '…' (AWS_SECRET_NAME) is not mounted at /secrets/…` (or `BDN_PROXY_CREDENTIAL_FILE`) | Create that [workspace secret](deploy.md) with exactly that name; `baseten model push` does not check it. |
+| `No runtime OIDC token is mounted` / `AWS_ROLE_ARN must name the IAM role` | Keep the recipe's `runtime.oidc.enabled: true` and set `AWS_ROLE_ARN` to your role's ARN ([deploy](deploy.md)); ask us to enable runtime OIDC for BIS if the push refuses it. |
 | `Package … holds compiled bytecode` / `Package archive holds compiled bytecode` | Delete the named `.pyc` files, and rebuild the archive with `--exclude=__pycache__`. |
 | `/packages/external/… holds a different package than the archive` | Kit: remove `/packages/external/<package>` before rerunning with a changed archive. |
 | `sglang.patch: hunk N of … does not apply exactly at line M` | Make the patch against the export of this image's pin. |

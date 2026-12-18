@@ -22,7 +22,7 @@ semantics; compare outputs with your reference runtime yourself.
 - Your recipe folder, its `config.yaml` with `rl.external_package` set, and your package archive built as
   in [Add your own model](add-your-own-model.md#the-dev-loop) step 6 (the exact bytes you upload to `rl.external_package_source`).
 - One full anchor of your checkpoint, readable from the workstation: `s3://`, `gs://` (an HMAC key as the
-  AWS credentials, as in the `rl_checkpoint_reader` secret) or a local directory. The kit reads only
+  AWS credentials, as in the [`rl_checkpoint_reader`](deploy.md) secret) or a local directory. The kit reads only
   `config.json` and each shard's header, no weights. Like serving, it takes every `*.safetensors` file
   under the anchor as a shard, including one `model.safetensors.index.json` omits, and warns about such a shard.
 - Training workstations on your workspace for the recipe's accelerator, and local disk for about twice
@@ -39,8 +39,8 @@ semantics; compare outputs with your reference runtime yourself.
    ```
 
 2. Copy your recipe folder and package archive to `/b10/workspace/` on the workstation.
-3. On the workstation, export the checkpoint credentials (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and
-   `AWS_REGION`, or the HMAC key for `gs://`) and run:
+3. On the workstation, export credentials that can read the anchor (any the AWS SDK takes, with `AWS_REGION`;
+   the HMAC key for `gs://`) and run:
 
    ```sh
    python3 /opt/inference-rl/tools/validation/conformance.pyc --config /b10/workspace/<recipe folder> \
