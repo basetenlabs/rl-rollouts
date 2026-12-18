@@ -1,8 +1,9 @@
 # RL Rollouts: Baseten's qualified configuration for this model and topology.
-# Edit only BUCKET (marked EDIT below). Name the model when you push:
+# Edit only BUCKET, AWS_ROLE_ARN and AWS_REGION (marked EDIT below). Name the model when you push:
 #   baseten model push --dir <this folder> --override-name <your model name> --wait
-# Create the two secrets named under secrets first (docs/deploy.md). Any other
-# change runs a configuration Baseten has not qualified.
+# Set up the IAM role and create the secret named under secrets first (docs/deploy.md); a gs:// bucket
+# takes an HMAC key instead of the role, as docs/deploy.md shows. Any other change runs a configuration
+# Baseten has not qualified.
 model_name: rl-rollouts
 description: BIS serving with trainer-published checkpoint updates.
 resources:
@@ -11,7 +12,7 @@ resources:
   memory: 1760Gi
 bis_llm:
   config:
-    gpuTRTImage: baseten/dynamo-cache-aware-routing@sha256:c8a336b0aaa98cfc278ad7a1ef271a66bfd684545c15da294623d307ba3cba70
+    gpuTRTImage: baseten/dynamo-cache-aware-routing@sha256:2e839a090aba7f43318001aa018c51df9cae874b496d0f56ce42649b315d9671
     model_name: glm-5.2-fp8
     checkpoint_name: zai-org/GLM-5.2
     tokenizer_limit_length: 131072
@@ -84,8 +85,9 @@ bis_llm:
         WEIGHT_UPDATE_DECODE_BATCH_BYTES: '1073741824'
         SPARSE_STAGE_DISK_RESERVE_GB: '5'
         ARC_SKIP_ADLER: '0'
-        BUCKET: <YOUR_BUCKET_URL>  # EDIT: s3://bucket/prefix or gs://bucket/prefix
-        AWS_SECRET_NAME: rl_checkpoint_reader
+        BUCKET: <YOUR_BUCKET_URL>  # EDIT: s3://bucket/prefix
+        AWS_ROLE_ARN: <YOUR_ROLE_ARN>  # EDIT: the IAM role runtime OIDC assumes to read BUCKET
+        AWS_REGION: <YOUR_BUCKET_REGION>  # EDIT: BUCKET's region
         USE_BDN_PROXY: '1'
         BDN_PROXY_REQUIRED: '1'
         BDN_PROXY_CREDENTIAL_FILE: /secrets/rl_bdn_partition
@@ -95,6 +97,8 @@ bis_llm:
         SGLANG_DSA_TOPK_FLASHINFER_DETERMINISTIC: '1'
         SGLANG_DSA_TOPK_FLASHINFER_TIE_BREAK: small
         SGLANG_ENABLE_HEALTH_ENDPOINT_GENERATION: '0'
+runtime:
+  oidc:
+    enabled: true
 secrets:
-  rl_checkpoint_reader: null
   rl_bdn_partition: null
