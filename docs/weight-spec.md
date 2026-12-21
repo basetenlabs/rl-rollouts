@@ -71,7 +71,7 @@ imports, and so does the CPU process that plans each update. Importing SGLang's 
 `initialized CUDA while importing`, and a spawned process can die with
 `AssertionError: Must be called before importing torch`.
 
-Layouts are the library's `layout.SliceLayout`, `RowMapLayout` or `SwizzledScaleLayout`, over the
+Layouts are the library's `layout.SliceLayout`, `RowMapLayout`, `SwizzledScaleLayout` or `PackedScaleLayout`, over the
 module's own parameters; anything else is refused. A subclass may register its own entry (the nearest
 class wins); the same class twice, or a base of a registered class, is refused, and registration closes
 when the engine binds its first model. A wrong layout fails the startup verdict, which compares every
