@@ -5,7 +5,7 @@
     "models/glm-5.2/b300-8": "08238cd6da31b402beddbbb795bafd6d2602e061",
     "models/glm-5.3-flash/b200-8": "d988167b248a439af4433a786cab4c537408eefe",
     "models/kimi-k3/gb300-8": "793a5d270e2541f4becdefb3428fe407acb88540",
-    "models/qwen3.5-9b/h100-1": "d988167b248a439af4433a786cab4c537408eefe",
+    "models/qwen3.5-9b/h100-1": "6fe14df5d1e1643faf44a23bb4400fe6de2a8abc",
     "models/qwen3.8-27b/h200-1": "6fe14df5d1e1643faf44a23bb4400fe6de2a8abc"
   },
   "retired": {},
