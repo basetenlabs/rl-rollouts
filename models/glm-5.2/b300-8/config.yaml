@@ -12,7 +12,7 @@ resources:
   memory: 1760Gi
 bis_llm:
   config:
-    gpuTRTImage: baseten/dynamo-cache-aware-routing@sha256:2e839a090aba7f43318001aa018c51df9cae874b496d0f56ce42649b315d9671
+    gpuTRTImage: baseten/dynamo-cache-aware-routing@sha256:7b18d141b1845ae60fb3d8329f7d191bf93f960ee56885be177be5f3ebb6e291
     model_name: glm-5.2-fp8
     checkpoint_name: zai-org/GLM-5.2
     tokenizer_limit_length: 131072
