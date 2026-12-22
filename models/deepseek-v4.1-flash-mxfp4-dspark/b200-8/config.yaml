@@ -1,8 +1,9 @@
 # RL Rollouts: Baseten's qualified configuration for this model and topology.
-# Edit only BUCKET (marked EDIT below). Name the model when you push:
+# Edit only BUCKET, AWS_ROLE_ARN and AWS_REGION (marked EDIT below). Name the model when you push:
 #   baseten model push --dir <this folder> --override-name <your model name> --wait
-# Create the two secrets named under secrets first (docs/deploy.md). Any other
-# change runs a configuration Baseten has not qualified.
+# Set up the IAM role and create the secret named under secrets first (docs/deploy.md); a gs:// bucket
+# takes an HMAC key instead of the role, as docs/deploy.md shows. Any other change runs a configuration
+# Baseten has not qualified.
 model_name: rl-rollouts
 description: BIS serving with trainer-published checkpoint updates.
 resources:
@@ -11,22 +12,46 @@ resources:
   memory: 1700Gi
 bis_llm:
   config:
-    gpuTRTImage: baseten/dynamo-cache-aware-routing@sha256:c8a336b0aaa98cfc278ad7a1ef271a66bfd684545c15da294623d307ba3cba70
+    gpuTRTImage: baseten/dynamo-cache-aware-routing@sha256:6221eb2b97547587479135e9943ee07e5d9fb5abd3e1fb70a1d9ab996e180921
     model_name: deepseek-v4.1-flash-mxfp4
     checkpoint_name: deepseek-ai/DeepSeek-V4.1-Flash-1017
-    tokenizer_limit_length: 262144
+    tokenizer_limit_length: 1048576
+    b10_routing_config:
+      router_track_residency: true
+      router_queue_threshold: 0
+      rate_limit_enabled: false
     services:
       frontend:
         kind: frontend
-        replicas: 1
+        replicas: 8
+        hpa:
+          minReplicas: 8
+          maxReplicas: 16
+        resources:
+          requests:
+            memory: 16Gi
+          limits:
+            memory: 32Gi
       router:
         kind: router
-        replicas: 1
+        replicas: 2
       worker:
         kind: worker
         env:
         - name: ADMIN_HOST
           value: 127.0.0.1
+        - name: PYTORCH_CUDA_ALLOC_CONF
+          value: expandable_segments:False
+        - name: NCCL_CUMEM_ENABLE
+          value: '1'
+        - name: NCCL_LAUNCH_ORDER_IMPLICIT
+          value: '1'
+        - name: OMP_NUM_THREADS
+          value: '4'
+        - name: OPENBLAS_NUM_THREADS
+          value: '4'
+        - name: MKL_NUM_THREADS
+          value: '4'
       planner:
         kind: planner
         replicas: 1
@@ -48,6 +73,7 @@ bis_llm:
     b10_vision_config:
       enabled: true
       encoding_mode: frontend_plan_worker_exec
+      family: deepseek41
       supported_multi_modal_types:
       - image_url
     engine_config:
@@ -55,17 +81,33 @@ bis_llm:
       kv_event_block_size: 256
       trust_remote_code: true
       tp_size: 8
+      attn_dp_size: 8
       ep_size: 8
+      enable_dp_lm_head: true
+      fp8_gemm_runner_backend: flashinfer_cutedsl
+      moe_runner_backend: flashinfer_mxfp4
+      moe_a2a_backend: megamoe
+      dsv4_attn_backend: trtllm
+      swa_prefix_tails: 1024
+      kv_cache_dtype: fp8_e4m3
+      cuda_graph_backend_prefill: breakable
+      cuda_graph_max_bs_prefill: 4096
+      cuda_graph_max_bs_decode: 384
+      prefill_decode_interval: 1
       enable_return_routed_experts: true
-      enable_hierarchical_cache: true
-      hicache_ratio: 1
-      hicache_write_policy: write_back
-      mem_fraction_static: 0.8
-      chunked_prefill_size: 16384
+      enable_hierarchical_cache: false
+      mem_fraction_static: 0.6
+      chunked_prefill_size: 32768
+      max_prefill_tokens: 32768
+      max_running_requests: 3072
+      stream_interval: 24
+      tokenizer_worker_num: 1
+      detokenizer_worker_num: 1
       enable_decoder_swa_bounded_replay: false
-      context_length: 262144
+      context_length: 1048576
       speculative_algorithm: DSPARK
       speculative_num_draft_tokens: 6
+      speculative_use_block_verification: true
     rl:
       model: deepseek-v4.1-flash-mxfp4-dspark
       nodes: 1
@@ -77,8 +119,9 @@ bis_llm:
         WEIGHT_UPDATE_DECODE_BATCH_BYTES: '1073741824'
         SPARSE_STAGE_DISK_RESERVE_GB: '5'
         ARC_SKIP_ADLER: '0'
-        BUCKET: <YOUR_BUCKET_URL>  # EDIT: s3://bucket/prefix or gs://bucket/prefix
-        AWS_SECRET_NAME: rl_checkpoint_reader
+        BUCKET: <YOUR_BUCKET_URL>  # EDIT: s3://bucket/prefix
+        AWS_ROLE_ARN: <YOUR_ROLE_ARN>  # EDIT: the IAM role runtime OIDC assumes to read BUCKET
+        AWS_REGION: <YOUR_BUCKET_REGION>  # EDIT: BUCKET's region
         USE_BDN_PROXY: '1'
         BDN_PROXY_REQUIRED: '1'
         BDN_PROXY_CREDENTIAL_FILE: /secrets/rl_bdn_partition
@@ -86,6 +129,13 @@ bis_llm:
         SGLANG_ENABLE_HEALTH_ENDPOINT_GENERATION: '0'
         SGLANG_OPT_FUSE_WQA_WKV: '1'
         SGLANG_RAGGED_VERIFY_MODE: static
+        SGLANG_OPT_DEEPGEMM_MEGA_GATE: '1'
+        SGLANG_USE_CUDA_MXFP4_DECODE_MOE: '1'
+        SGLANG_FLASHINFER_DECODE_SPLIT_TILE_SIZE: '1024'
+        SGLANG_ENABLE_EMBED_REPLICATION: '1'
+        SGLANG_CPU_WORKERS: '4'
+runtime:
+  oidc:
+    enabled: true
 secrets:
-  rl_checkpoint_reader: null
   rl_bdn_partition: null
