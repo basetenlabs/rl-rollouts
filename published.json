@@ -3,7 +3,7 @@
     "models/deepseek-v4.1-flash-mxfp4-dspark/b200-8": "bae45b1b0850bedeaad66d7338eb309a513eeb0c",
     "models/deepseek-v4.1-flash-mxfp4/b200-8": "bae45b1b0850bedeaad66d7338eb309a513eeb0c",
     "models/glm-5.2/b300-8": "6fe14df5d1e1643faf44a23bb4400fe6de2a8abc",
-    "models/glm-5.3-flash/b200-8": "bae45b1b0850bedeaad66d7338eb309a513eeb0c",
+    "models/glm-5.3-flash/b200-8": "1ce58e0296f820edfefb7f40b9d0bde0da024356",
     "models/kimi-k3/gb300-8": "bae45b1b0850bedeaad66d7338eb309a513eeb0c",
     "models/qwen3.5-9b/h100-1": "bae45b1b0850bedeaad66d7338eb309a513eeb0c",
     "models/qwen3.8-27b/h200-1": "1ce58e0296f820edfefb7f40b9d0bde0da024356"
