@@ -95,8 +95,8 @@ delta locally and checks every checksum.
 - **Never modify a published snapshot.** Write a new identity instead. Identities must be unique.
 - **Diff against exactly what you published:** the parent's on-disk bytes after quantization, not your trainer's master weights.
 - **Keep the checkpoint format fixed.** Anchors must be complete and use the deployed layout: 128×128
-  block-FP8 for GLM; published MXFP4 for Kimi K3; FP8 32×32/MXFP4
-  with BF16 `wo_a` and FP32 dense block scales for DeepSeek V4.1 Flash; published BF16 (FP32 `A_log`, gated norms) for Qwen 3.5; published BF16, those tensors widened on GPU, for Qwen 3.8. Changing `config.json`, tokenizer or chat template needs a redeploy.
+  block-FP8 for GLM; published MXFP4 for Kimi K3; canonical FP8 32×32/MXFP4
+  with BF16 `wo_a`, FP32 dense block scales and MXFP4 +0 zero nibbles for DeepSeek V4.1 Flash; published BF16 (FP32 `A_log`, gated norms) for Qwen 3.5; published BF16, those tensors widened on GPU, for Qwen 3.8. Changing `config.json`, tokenizer or chat template needs a redeploy.
 - **The vision encoder is frozen.** A delta that changes vision-encoder tensors is rejected before
   the pause; the old policy keeps serving. A new anchor reloads its own encoder (GLM 5.3 Flash: FP32).
 - **Publish a new anchor occasionally,** for example when a chain gets long or a large share of
