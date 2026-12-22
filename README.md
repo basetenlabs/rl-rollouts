@@ -49,7 +49,7 @@ then, the release below is the previous pin's, and a patch written against it do
 **Current image:** `baseten/dynamo-cache-aware-routing@sha256:7b18d141b1845ae60fb3d8329f7d191bf93f960ee56885be177be5f3ebb6e291`.
 <!-- image:end -->
 <!-- sglang-release:start -->
-**Current SGLang release:** [`sglang-86717d66cf98`](https://github.com/basetenlabs/rl-rollouts/releases/tag/sglang-86717d66cf98).
+**Current SGLang release:** [`sglang-e5069ccabaaa`](https://github.com/basetenlabs/rl-rollouts/releases/tag/sglang-e5069ccabaaa).
 <!-- sglang-release:end -->
 
 Custom models and SGLang patches are available only for organizations where they are enabled.
