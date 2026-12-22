@@ -46,7 +46,7 @@ the current SGLang release. A new image with a new SGLang pin gets its release a
 then, the release below is the previous pin's, and a patch written against it does not apply to the new image.
 
 <!-- image:start -->
-**Current image:** `baseten/dynamo-cache-aware-routing@sha256:6221eb2b97547587479135e9943ee07e5d9fb5abd3e1fb70a1d9ab996e180921`.
+**Current image:** `baseten/dynamo-cache-aware-routing@sha256:ae8c87146dd1206a6b7d9fa1a368693b04f78b176a31d20b7e933b3a2e8d4189`.
 <!-- image:end -->
 <!-- sglang-release:start -->
 **Current SGLang release:** [`sglang-309fe3d8b8ab`](https://github.com/basetenlabs/rl-rollouts/releases/tag/sglang-309fe3d8b8ab).
