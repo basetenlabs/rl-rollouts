@@ -2,7 +2,7 @@
   "published": {
     "models/deepseek-v4.1-flash-mxfp4-dspark/b200-8": "1ce58e0296f820edfefb7f40b9d0bde0da024356",
     "models/deepseek-v4.1-flash-mxfp4/b200-8": "1ce58e0296f820edfefb7f40b9d0bde0da024356",
-    "models/glm-5.2/b300-8": "1ce58e0296f820edfefb7f40b9d0bde0da024356",
+    "models/glm-5.2/b300-8": "c94418c8967b19c96e07720374accd48a7090822",
     "models/glm-5.3-flash/b200-8": "c94418c8967b19c96e07720374accd48a7090822",
     "models/kimi-k3/gb300-8": "c94418c8967b19c96e07720374accd48a7090822",
     "models/qwen3.5-9b/h100-1": "c94418c8967b19c96e07720374accd48a7090822",
